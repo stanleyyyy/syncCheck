@@ -54,8 +54,9 @@ running service.
 notification area and the UI opens in the browser. Double-click the icon to
 open the UI again; its menu has *Start with Windows* (runs it at every login,
 without opening the browser) and *Quit*. Like the Linux service it listens on
-port 8090 of all network interfaces; allow it when Windows asks about the
-firewall to reach it from other devices.
+port 8090 of all network interfaces. The installer allows it in Windows
+Firewall for private and domain networks, so other devices can reach it; with
+the ZIP package, allow it when Windows asks about the firewall.
 
 **By hand:** `sync_analyzer_server [--host 0.0.0.0] [--port 8090]`. Without
 `--host` it is only reachable from the local machine.

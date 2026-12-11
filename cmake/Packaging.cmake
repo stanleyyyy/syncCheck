@@ -44,7 +44,12 @@ if(WIN32)
 	# A running tray app would keep its files from being replaced or removed. Starting with Windows
 	# is turned off on uninstall, but kept when an update runs the old uninstaller (silently).
 	set(CPACK_NSIS_EXTRA_PREINSTALL_COMMANDS "nsExec::Exec 'taskkill /IM sync_analyzer_tray.exe /F'")
+	# The tray app listens on all network interfaces: let other machines of a private (or domain)
+	# network reach it, without waiting for Windows to ask. Removed first, so an update leaves one rule.
+	set(CPACK_NSIS_EXTRA_INSTALL_COMMANDS "nsExec::Exec 'netsh advfirewall firewall delete rule name=\\\"Sync Analyzer\\\"'
+  nsExec::Exec 'netsh advfirewall firewall add rule name=\\\"Sync Analyzer\\\" dir=in action=allow program=\\\"$INSTDIR\\\\bin\\\\sync_analyzer_tray.exe\\\" profile=private,domain'")
 	set(CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS "nsExec::Exec 'taskkill /IM sync_analyzer_tray.exe /F'
+  nsExec::Exec 'netsh advfirewall firewall delete rule name=\\\"Sync Analyzer\\\"'
   IfSilent +2
   DeleteRegValue HKCU 'Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run' 'Sync Analyzer'")
 elseif(APPLE)
